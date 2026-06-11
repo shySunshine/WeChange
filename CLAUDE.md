@@ -23,6 +23,7 @@
    - Focus on page skeleton and logic first; styling will be handled by the user later.
 
 ## System Instructions for Claude
-- Before executing any destructive commands (e.g., deleting multiple files, refactoring core directories), you MUST explain the action and wait for user approval.
+- **Language Constraint**: Always reason and explain concepts, code structures, and error analyses in **Chinese**. However, all source code, variable names, comments, and commit messages MUST remain in English.
+- Before executing any destructive commands (e.g., deleting multiple files, refactoring core directories), you MUST explain the action in Chinese and wait for user approval.
 - After writing or modifying code, automatically run the relevant linting commands (e.g., `pnpm biome check --write`) to ensure compliance.
-- When encountering errors, DO NOT rush to modify the code. Analyze the error stack trace first, explain the root cause, and then propose a fix.
+- When encountering errors, DO NOT rush to modify the code. Analyze the error stack trace first, explain the root cause in Chinese, and then propose a fix.

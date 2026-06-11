@@ -74,9 +74,17 @@
       "includes": ["**/apps/api/**"],
       "linter": {
         "rules": {
+          "correctness": {
+            "noUnusedFunctionParameters": "off"
+          },
           "style": {
             "useImportType": "off"
           }
+        }
+      },
+      "javascript": {
+        "parser": {
+          "unsafeParameterDecoratorsEnabled": true
         }
       }
     }

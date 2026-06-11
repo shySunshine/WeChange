@@ -3,7 +3,8 @@
     "allow": [
       "Bash(pnpm biome *)",
       "Bash(pnpm typecheck *)",
-      "Bash(npx tsc *)"
+      "Bash(npx tsc *)",
+      "Bash(timeout 30 pnpm dev)"
     ]
   }
 }

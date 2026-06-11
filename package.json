@@ -4,6 +4,8 @@
   "private": true,
   "description": "A platform for users to share and discuss fitness experiences.",
   "scripts": {
+    "cm": "bash scripts/cm.sh",
+    "d2c": "bash scripts/d2c.sh",
     "lint": "biome check",
     "lint:write": "biome check --write",
     "format": "biome format --write"
