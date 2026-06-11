@@ -1,0 +1,64 @@
+// weChange Prisma Schema
+// Database: SQLite (for local development)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// ─── User ───────────────────────────────────────────────────────────────────
+model User {
+  id          Int       @id @default(autoincrement())
+  email       String    @unique
+  username    String    @unique
+  password    String
+  displayName String?
+  bio         String?
+  avatarUrl   String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  posts            Post[]    @relation("PostAuthor")
+  sentMessages     Message[] @relation("MessageSender")
+  receivedMessages Message[] @relation("MessageReceiver")
+
+  @@map("users")
+}
+
+// ─── Post ───────────────────────────────────────────────────────────────────
+model Post {
+  id       Int     @id @default(autoincrement())
+  content  String
+  imageUrl String?
+  type     String  @default("square")
+
+  authorId Int
+  author   User @relation("PostAuthor", fields: [authorId], references: [id])
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("posts")
+}
+
+// ─── Message ────────────────────────────────────────────────────────────────
+model Message {
+  id      Int     @id @default(autoincrement())
+  content String
+  read    Boolean @default(false)
+
+  senderId   Int
+  receiverId Int
+
+  sender   User @relation("MessageSender", fields: [senderId], references: [id])
+  receiver User @relation("MessageReceiver", fields: [receiverId], references: [id])
+
+  createdAt DateTime @default(now())
+
+  @@map("messages")
+}

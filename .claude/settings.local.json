@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm biome *)",
+      "Bash(pnpm typecheck *)",
+      "Bash(npx tsc *)"
+    ]
+  }
+}

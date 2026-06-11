@@ -1,0 +1,19 @@
+{
+  "name": "wechange",
+  "version": "0.0.1",
+  "private": true,
+  "description": "A platform for users to share and discuss fitness experiences.",
+  "scripts": {
+    "lint": "biome check",
+    "lint:write": "biome check --write",
+    "format": "biome format --write"
+  },
+  "engines": {
+    "node": ">=18",
+    "pnpm": ">=9"
+  },
+  "packageManager": "pnpm@9.0.0",
+  "devDependencies": {
+    "@biomejs/biome": "^2.4.16"
+  }
+}
